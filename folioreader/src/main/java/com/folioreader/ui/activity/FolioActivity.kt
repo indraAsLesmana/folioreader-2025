@@ -815,10 +815,10 @@ class FolioActivity : AppCompatActivity(), FolioActivityCallback, MediaControlle
             val type = data.getStringExtra(TYPE)
 
             if (type == CHAPTER_SELECTED) {
-                goToChapter(data.getStringExtra(SELECTED_CHAPTER_POSITION))
+                goToChapter(data.getStringExtra(SELECTED_CHAPTER_POSITION) ?: "")
 
             } else if (type == HIGHLIGHT_SELECTED) {
-                val highlightImpl = data.getParcelableExtra<HighlightImpl>(HIGHLIGHT_ITEM)
+                val highlightImpl = data.getParcelableExtra<HighlightImpl>(HIGHLIGHT_ITEM) ?: return
                 currentChapterIndex = highlightImpl.pageNumber
                 mFolioPageViewPager!!.currentItem = currentChapterIndex
                 val folioPageFragment = currentFragment ?: return

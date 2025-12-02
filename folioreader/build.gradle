@@ -1,8 +1,6 @@
 apply plugin: 'com.android.library'
 apply from: '../config/quality/quality.gradle'
-apply plugin: 'com.github.dcendents.android-maven'
 apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-android-extensions'
 
 ext {
     bintrayRepo = 'maven'
@@ -29,8 +27,9 @@ ext {
 }
 
 android {
+    namespace 'com.folioreader'
     useLibrary 'org.apache.http.legacy'
-    compileSdkVersion versions.androidCompileSdk
+    compileSdk versions.androidCompileSdk
 
     defaultConfig {
         minSdkVersion versions.androidMinSdk
@@ -38,6 +37,14 @@ android {
         versionCode versions.projectVersionCode
         versionName versions.projectVersionName
         vectorDrawables.useSupportLibrary = true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+    kotlinOptions {
+        jvmTarget = '1.8'
     }
 
     sourceSets {
@@ -76,7 +83,6 @@ android {
     }
 }
 
-apply from: '../folioreader/bintray/installv1.gradle'
 dependencies {
     implementation fileTree(include: ['*.jar'], dir: 'libs')
 
@@ -107,16 +113,21 @@ dependencies {
     // R2 modules
     api("com.github.codetoart:r2-shared-kotlin:$versions.r2SharedKotlin") {
         changing = true
+        exclude group: 'com.github.kittinunf.fuel'
     }
     api("com.github.codetoart:r2-streamer-kotlin:$versions.r2StreamerKotlin") {
         exclude group: "org.slf4j", module: "slf4j-api"
+        exclude group: 'com.github.kittinunf.fuel'
         changing = true
     }
+
+    implementation 'com.github.kittinunf.fuel:fuel:2.3.1'
+    implementation 'com.github.kittinunf.fuel:fuel-android:2.3.1'
 
     // Only ReflectionUtils in Spring framework is used
     implementation 'org.springframework:spring-core:4.3.19.RELEASE'
 
     // Lifecycle
     implementation "androidx.lifecycle:lifecycle-extensions:$versions.lifecycle"
+    implementation "androidx.localbroadcastmanager:localbroadcastmanager:1.1.0"
 }
-apply from: '../folioreader/bintray/bintrayv1.gradle'
